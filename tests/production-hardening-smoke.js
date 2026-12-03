@@ -36,7 +36,10 @@ for(const entry of ["tests","supabase",".github"])assert(ignored.includes(entry)
 for(const entry of ["api","src","assets","licenses"])assert(!ignored.includes(entry));
 
 // Keep-alive günlük çalışır ve yalnız tarayıcıya açık değerleri kullanır
-assert(config.crons.some(x=>x.path==="/api/keepalive" && x.schedule==="0 6 * * *"));
+// Hobby planında her zamanlama günde en fazla bir kez çalışabilir; dört ayrı günlük zamanlama var
+const keepaliveSchedules=config.crons.filter(x=>x.path==="/api/keepalive").map(x=>x.schedule).sort();
+assert.deepStrictEqual(keepaliveSchedules,["0 0 * * *","0 12 * * *","0 18 * * *","0 6 * * *"]);
+for(const schedule of keepaliveSchedules)assert(/^0 \d{1,2} \* \* \*$/.test(schedule),`${schedule} günde birden fazla çalışmamalı`);
 assert(keepalive.includes(`"${online_config.url}"`));
 assert(keepalive.includes(`"${online_config.anonKey}"`));
 assert(!/service_role\s*[:=]/i.test(keepalive));

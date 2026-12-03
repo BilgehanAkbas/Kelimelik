@@ -1,7 +1,8 @@
 /*
- * Vercel Cron bu adresi günde bir kez çağırır. Ücretsiz Supabase projesi 7 gün
- * etkinlik görmezse duraklatıldığı için veritabanına tek ve zararsız bir sorgu
- * gönderilir. Buradaki değerler tarayıcıya açık online-config.js ile aynıdır.
+ * Vercel Cron bu adresi günde dört kez çağırır (Hobby planında her zamanlama
+ * günde en fazla bir kez çalışabildiği için dört ayrı zamanlama var). Supabase
+ * ücretsiz projeyi günde birkaç sorgu görmezse duraklattığı için her çağrıda
+ * veritabanına tek ve zararsız bir sorgu gönderilir. Buradaki değerler tarayıcıya açık online-config.js ile aynıdır.
  * service_role / secret key KESİNLİKLE buraya yazılmamalıdır.
  */
 const SUPABASE_URL="https://ggezbkgqgzghygltqqsb.supabase.co";

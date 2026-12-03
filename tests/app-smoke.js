@@ -419,9 +419,14 @@ assert.strictEqual(
 const keyboardApp=loadApp();
 keyboardApp.eval(`newGame("practice",5,"KEYBOARD","A1"); buildKeyboard();`);
 
+assert.strictEqual(
+  keyboardApp.document.querySelectorAll(".key[data-letter]").length,
+  30,
+  "Türkçe klavye Q ve W olmadan 30 harf olmalı"
+);
 assert(
-  keyboardApp.document.querySelectorAll(".key[data-letter]").length>=32,
-  "Türkçe Q klavyesi oluşmadı"
+  !keyboardApp.document.querySelector('.key[data-letter="Q"],.key[data-letter="W"]'),
+  "Klavyede Q/W kalmamalı"
 );
 
 keyboardApp.eval(`addLetter("K"); addLetter("A"); addLetter("L"); addLetter("E"); addLetter("M");`);

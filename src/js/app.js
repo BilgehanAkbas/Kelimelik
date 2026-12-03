@@ -1737,7 +1737,8 @@ function renderKeyboardUsage(){
 }
 
 function render(){
-  document.querySelectorAll(".tile").forEach(t=>{
+  /* Yalnız ana tahta: kapanan bot maçı penceresindeki .tile taşlarının data-r'si yok. */
+  board.querySelectorAll(".tile").forEach(t=>{
     const r=+t.dataset.r,c=+t.dataset.c;
     const cell=guesses[r][c];
     const nextClass="tile"+(cell.state==="none"?"":` state-${cell.state}`);
@@ -1787,7 +1788,7 @@ function render(){
 
 function buildKeyboard(){
   const rows=[
-    ["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],
+    ["E","R","T","Y","U","I","O","P","Ğ","Ü"],
     ["A","S","D","F","G","H","J","K","L","Ş","İ"],
     ["Z","X","C","V","B","N","M","Ö","Ç"]
   ];
@@ -3526,7 +3527,7 @@ function openLiveOpponentProfile(){
 
 const LIVE_REACTIONS=["👍","👏","🔥","😅","😮","💀"];
 const LIVE_KEYBOARD_ROWS=[
-  ["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],
+  ["E","R","T","Y","U","I","O","P","Ğ","Ü"],
   ["A","S","D","F","G","H","J","K","L","Ş","İ"],
   ["Z","X","C","V","B","N","M","Ö","Ç"]
 ];
@@ -5274,7 +5275,7 @@ $("#brandHome").onclick=e=>{
 };
 
 const PHYSICAL_KEY_LETTERS=new Set([
-  ..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX"
+  ..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZX"
 ]);
 
 function handlePhysicalGameKey(e){

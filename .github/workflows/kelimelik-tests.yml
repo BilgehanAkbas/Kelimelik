@@ -148,3 +148,6 @@ jobs:
 
       - name: A4 word pool smoke test
         run: node tests/word-pool-a4-smoke.js
+
+      - name: Mobile live fit and keyboard smoke test
+        run: node tests/mobile-live-fit-keyboard-smoke.js

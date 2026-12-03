@@ -348,6 +348,97 @@
   .live-match-modal .modal-close{top:var(--modal-close-top,12px)!important;right:10px!important}
 }
 
+/* Canlı/bot maç telefonda tek ekrana sığar: rakip tahtası küçük bir özet,
+   kendi tahtan ekran yüksekliğine göre büyür; klavye ve tepkiler kaydırmadan görünür. */
+@media (max-width: 760px){
+  .live-match-shell,.bot-normal-shell{gap:6px!important}
+  .live-versus-grid,.bot-dual-grid{gap:6px!important}
+
+  .opponent-side,.bot-opponent-side{padding:5px 6px!important;gap:4px!important}
+  .self-side,.bot-self-side{padding:6px!important;gap:5px!important}
+
+  .opponent-side .live-board-kelimelik{--live-s:clamp(14px,min(5vw,2.2dvh),24px)!important}
+  .opponent-side .live-board-classic{--live-s:clamp(16px,min(6vw,2.6dvh),28px)!important}
+  .self-side .live-board-kelimelik{--live-s:clamp(24px,min(8.4vw,4.1dvh),38px)!important}
+  .self-side .live-board-classic{--live-s:clamp(28px,min(10vw,4.8dvh),44px)!important}
+  .bot-opponent-side .bot-game-board:not(.classic-direct-board){--s:clamp(14px,min(5vw,2.2dvh),24px)!important;--board-gap:2px!important}
+  .bot-opponent-side .bot-game-board.classic-direct-board{--s:clamp(16px,min(6vw,2.6dvh),28px)!important;--board-gap:2px!important}
+  .bot-self-side .bot-game-board:not(.classic-direct-board){--s:clamp(24px,min(8.4vw,4.1dvh),38px)!important;--board-gap:3px!important}
+  .bot-self-side .bot-game-board.classic-direct-board{--s:clamp(28px,min(10vw,4.8dvh),44px)!important;--board-gap:3px!important}
+
+  .live-side .live-board,.live-side .live-tiles{gap:3px!important}
+  .opponent-side .live-board,.opponent-side .live-tiles,.opponent-side .live-board-row{gap:2px!important}
+  .live-side .live-board{margin-inline:auto!important}
+  .live-side .live-tile{font-size:calc(var(--live-s) * .48)!important}
+  .bot-board-side .bot-game-tile{font-size:max(8px,calc(var(--s) * .5))!important}
+  .bot-board-side .bot-game-board .counter{font-size:max(8px,calc(var(--s) * .45))!important}
+  .live-side .live-counters{grid-template-columns:repeat(3,var(--live-s))!important;gap:2px!important}
+  .live-side .live-counters b{
+    width:var(--live-s)!important;
+    height:var(--live-s)!important;
+    min-height:0!important;
+    font-size:calc(var(--live-s) * .45)!important
+  }
+
+  /* Oyuncu kartı tek satır: ad, kod ve kalan tahmin yan yana. */
+  .live-side .live-player-card,.bot-board-side .live-player-card{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    min-height:0!important;
+    padding:0 2px!important
+  }
+  .live-side .live-player-card>div,
+  .live-side .live-player-identity,
+  .bot-board-side .live-player-card>div{
+    display:flex!important;
+    align-items:baseline!important;
+    gap:6px!important;
+    min-width:0!important
+  }
+  .live-side .live-player-card b,.bot-board-side .live-player-card b{
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    font-size:12px!important
+  }
+  .live-side .live-player-card small,.bot-board-side .live-player-card small{font-size:9px!important}
+  .live-side .live-player-card>span,.bot-board-side .live-player-card>span{
+    flex:0 0 auto!important;
+    font-size:10px!important;
+    white-space:nowrap!important
+  }
+
+  .live-key{height:clamp(30px,4.4dvh,40px)!important;font-size:clamp(10px,1.6dvh,13px)!important}
+  .live-submit-btn{min-height:clamp(32px,4.4dvh,40px)!important}
+  .live-reactions button{height:clamp(28px,3.6dvh,34px)!important}
+
+  /* Çok kısa ekranda tahta kaysa bile klavye pencerenin altında sabit kalır. */
+  .live-keyboard,.bot-keyboard-shell{
+    position:sticky!important;
+    bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)))!important;
+    z-index:20!important;
+    padding-block:6px max(6px,env(safe-area-inset-bottom))!important;
+    background:#151617!important;
+    box-shadow:0 -8px 12px -6px rgba(0,0,0,.55)!important
+  }
+}
+
+@media (max-width: 760px) and (max-height: 700px){
+  .opponent-side .live-board-kelimelik{--live-s:clamp(12px,2dvh,20px)!important}
+  .opponent-side .live-board-classic{--live-s:clamp(13px,2.3dvh,22px)!important}
+  .self-side .live-board-kelimelik{--live-s:clamp(21px,3.7dvh,30px)!important}
+  .self-side .live-board-classic{--live-s:clamp(24px,4.3dvh,34px)!important}
+  .bot-opponent-side .bot-game-board:not(.classic-direct-board){--s:clamp(12px,2dvh,20px)!important}
+  .bot-opponent-side .bot-game-board.classic-direct-board{--s:clamp(13px,2.3dvh,22px)!important}
+  .bot-self-side .bot-game-board:not(.classic-direct-board){--s:clamp(21px,3.7dvh,30px)!important}
+  .bot-self-side .bot-game-board.classic-direct-board{--s:clamp(24px,4.3dvh,34px)!important}
+  .live-key{height:clamp(28px,4.6dvh,34px)!important}
+  .live-submit-btn{min-height:30px!important}
+}
+
 @media (max-width: 350px){
   .topbar{grid-template-columns:34px minmax(100px,1fr) auto!important}
   .top-btn{width:34px!important;height:34px!important}
