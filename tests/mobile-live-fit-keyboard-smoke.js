@@ -19,4 +19,9 @@ assert(css.includes(".opponent-side .live-board-kelimelik{--live-s:clamp(14px,mi
 assert(css.includes(".self-side .live-board-kelimelik{--live-s:clamp(24px,min(8.4vw,4.1dvh),38px)!important}"));
 assert(css.includes(".live-keyboard,.bot-keyboard-shell{\n    position:sticky!important;"));
 assert(css.includes("@media (max-width: 760px) and (max-height: 700px){"));
+// Tahtalar ortalı: kart içinde içerik genişliğinde ve Klasik'te boş sayaç sütunu yok
+assert(css.includes('.live-side .live-board{width:max-content!important;margin-inline:auto!important;justify-self:center!important}'));
+assert(css.includes(".live-board-classic .live-board-row{\n  grid-template-columns:max-content!important;\n  column-gap:0!important\n}"));
+// Tablet/yatay telefonda yan yana tahtalar karta sığar
+assert(css.includes("@media (min-width: 761px) and (max-width: 1100px){\n  .live-board-kelimelik{--live-s:clamp(24px,3.4vw,45px)!important}"));
 console.log("✓ Mobil canlı maç tek ekrana sığıyor, klavye sabit, Q/W kaldırıldı, bot sonrası render güvenli");

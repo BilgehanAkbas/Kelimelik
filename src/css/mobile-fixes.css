@@ -68,6 +68,16 @@
   margin-left:auto!important;
   align-self:center!important
 }
+/* Tablet/yatay telefon: iki tahta yan yana; masaüstü 45px taşlar karta sığmaz. */
+@media (min-width: 761px) and (max-width: 1100px){
+  .live-board-kelimelik{--live-s:clamp(24px,3.4vw,45px)!important}
+  .live-board-classic{--live-s:clamp(28px,4.6vw,45px)!important}
+}
+/* Klasik canlı tahtada sayaç sütunu boş; boşluğu kalınca tahta sola kayar. */
+.live-board-classic .live-board-row{
+  grid-template-columns:max-content!important;
+  column-gap:0!important
+}
 
 @media (max-width: 760px){
   /* Main game header: one stable row on phones. */
@@ -360,15 +370,15 @@
   .opponent-side .live-board-kelimelik{--live-s:clamp(14px,min(5vw,2.2dvh),24px)!important}
   .opponent-side .live-board-classic{--live-s:clamp(16px,min(6vw,2.6dvh),28px)!important}
   .self-side .live-board-kelimelik{--live-s:clamp(24px,min(8.4vw,4.1dvh),38px)!important}
-  .self-side .live-board-classic{--live-s:clamp(28px,min(10vw,4.8dvh),44px)!important}
+  .self-side .live-board-classic{--live-s:clamp(28px,min(10vw,4.4dvh),44px)!important}
   .bot-opponent-side .bot-game-board:not(.classic-direct-board){--s:clamp(14px,min(5vw,2.2dvh),24px)!important;--board-gap:2px!important}
   .bot-opponent-side .bot-game-board.classic-direct-board{--s:clamp(16px,min(6vw,2.6dvh),28px)!important;--board-gap:2px!important}
   .bot-self-side .bot-game-board:not(.classic-direct-board){--s:clamp(24px,min(8.4vw,4.1dvh),38px)!important;--board-gap:3px!important}
-  .bot-self-side .bot-game-board.classic-direct-board{--s:clamp(28px,min(10vw,4.8dvh),44px)!important;--board-gap:3px!important}
+  .bot-self-side .bot-game-board.classic-direct-board{--s:clamp(28px,min(10vw,4.4dvh),44px)!important;--board-gap:3px!important}
 
   .live-side .live-board,.live-side .live-tiles{gap:3px!important}
   .opponent-side .live-board,.opponent-side .live-tiles,.opponent-side .live-board-row{gap:2px!important}
-  .live-side .live-board{margin-inline:auto!important}
+  .live-side .live-board{width:max-content!important;margin-inline:auto!important;justify-self:center!important}
   .live-side .live-tile{font-size:calc(var(--live-s) * .48)!important}
   .bot-board-side .bot-game-tile{font-size:max(8px,calc(var(--s) * .5))!important}
   .bot-board-side .bot-game-board .counter{font-size:max(8px,calc(var(--s) * .45))!important}
